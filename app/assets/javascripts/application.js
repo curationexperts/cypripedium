@@ -24,5 +24,6 @@
 //= require blacklight_range_limit
 //= require bootstrap-sprockets
 //= require hyrax
+//= stub tinymce
 
 //= require_tree .
