@@ -51,5 +51,12 @@ RSpec.describe 'dashboard', js: true do
       # Hyrax controllers should render sidebar with main app links
       expect(page).to have_link(id: 'dashboard-sidebar-reports', href: /reports/)
     end
+
+    # We've removed TinyMCE from public pages, so we need to ensure it still loads
+    # for admin users.
+    it 'renders the TinyMCE editor on the content blocks form' do
+      visit Hyrax::Engine.routes.url_helpers.edit_content_blocks_path
+      expect(page).to have_css('.tox-tinymce')
+    end
   end
 end
